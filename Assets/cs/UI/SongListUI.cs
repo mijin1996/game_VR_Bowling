@@ -2,12 +2,16 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class SongListUI : MonoBehaviour {
     [Tooltip("노래 버튼들 (위에서부터 1번 노래, 2번 노래 ...)")]
     [SerializeField] private List<Button> songButtons = new List<Button>();
     [SerializeField] private Color normalColor = Color.white;
     [SerializeField] private Color selectedColor = new Color(0.3f, 0.9f, 1f);
+
+    private SoundManager subscribedManager;
+    private readonly List<(Button Button, UnityAction Action)> listeners = new();
 
     private void Start() {
         SoundManager sm = SoundManager.instance;
@@ -26,18 +30,24 @@ public class SongListUI : MonoBehaviour {
                 continue;
             }
 
-            int index = i;                                   // 버튼마다 자기 번호 기억
-            b.onClick.AddListener(() => SoundManager.instance.PlaySong(index));
+            int index = i;
+            UnityAction action = () => sm.PlaySong(index);
+            b.onClick.AddListener(action);
+            listeners.Add((b, action));
         }
 
         if (sm != null) {
+            subscribedManager = sm;
             sm.SongChanged += Highlight;
             Highlight(sm.CurrentSongIndex);
         }
     }
 
     private void OnDestroy() {
-        if (SoundManager.instance != null) SoundManager.instance.SongChanged -= Highlight;
+        if (subscribedManager != null) subscribedManager.SongChanged -= Highlight;
+        foreach (var (button, action) in listeners) {
+            if (button != null) button.onClick.RemoveListener(action);
+        }
     }
 
     // 고른 노래 버튼만 색 바꾸기
