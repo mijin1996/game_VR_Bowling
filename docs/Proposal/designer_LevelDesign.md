@@ -1,20 +1,9 @@
 # 레벨 디자인 — 3레인 · 10레벨
 
-> 문서 세트: [목차](common_Index.md) · 기획: [컨셉](planner_Concept.md) · [시스템](planner_System.md) · [전투·개체](planner_Combat_Entity.md) · **레벨 디자인** · [밸런스](planner_Balance.md) · 사업·운영: [사업 검토](owner_Business.md) · [요구사항·로드맵](planner_Requirements.md) · [Business Model](planner_Monetization.md) · [서버·데이터](developer_Server_Data.md) · [리소스](designer_Resources.md) · [로그·지표](planner_Analytics.md) · [QA·출시](tester_Release.md) · [라이브 운영](operator_LiveOps.md) · [사업화·법무](owner_Legal.md) · [needFix](common_needFix.md)
 > 데이터: [`Balance/level_goal.json`](planner_Balance/level_goal.json)
 
-> **문서 정보**
 
-| 문서 번호 | 버전 | 상태 | 책임자 | 협업 | 최종 수정 | 관련 문서 |
-|---|---|---|---|---|---|---|
-| `D05-LEVEL` | v1.1 | `Review` | 레벨 디자이너 | 밸런스 기획자 | 2026-11-23 | [밸런스](planner_Balance.md) |
-
-**변경 이력**
-
-| 버전 | 날짜 | 변경 내용 | 사유 | 결정자 | 영향 범위 |
-|---|---|---|---|---|---|
-
----
+`D05-LEVEL` · v1.1 · `Review` · 레벨 디자이너
 
 ## 1. 구성
 | 항목 | 내용 | 근거 |
@@ -103,7 +92,7 @@ z -20.4   x 22.5 ~ 31.9  (오른쪽 = +x, 위 = +z)
 | x | 핀 세트 — **씬에서 꺼져 있음** | `핀 (3)` | 30.9, 2.4 |
 | A | `Steps Area` (보관대 바로 뒤) | `Steps Area` | 27.3, -18.3 |
 
-보관대 줄(z -16.7)에서 핀 줄(z 2.4)까지 약 **19.1m**, 레인 간격은 약 **2.5m**임. 핀 세트 4개 중 `핀 (3)`이 꺼져 있고 코드(`FindObjectsByType`)는 켜진 것만 찾으므로, 지금 씬에서는 **레인 3개**로 동작함. 플레이어(XR Origin) 시작 위치와 메뉴 패널 위치는 씬 캡처로 확인이 필요함.
+보관대 줄(z -16.7)에서 핀 줄(z 2.4)까지 약 **19.1m**, 레인 간격은 약 **2.5m**입니다. 핀 세트 4개 중 `핀 (3)`이 꺼져 있고 코드(`FindObjectsByType`)는 켜진 것만 찾으므로, 지금 씬에서는 **레인 3개**로 동작합니다. 플레이어(XR Origin) 시작 위치와 메뉴 패널 위치는 씬 캡처로 확인이 필요합니다.
 
 ## 2. 레벨별 목표 (`목표 = 레벨 × 500`, 핀 1개 = 100점, 최대 4투구)
 | 레벨 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |

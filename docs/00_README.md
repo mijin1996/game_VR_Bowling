@@ -1,6 +1,6 @@
 # BowllyBoll 문서 모음
 
-VR 볼링 게임(Unity 6 · URP · XR Interaction Toolkit 3.x)을 기능별로 짧게 정리한 문서예요.
+VR 볼링 기능 안내서입니다. Unity 6, URP, XR Interaction Toolkit 3.x를 사용합니다.
 
 | 문서 | 내용 |
 |---|---|
